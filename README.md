@@ -1,12 +1,11 @@
 [![GitHub Latest Release][releases_shield]][latest_release]
 [![GitHub All Releases][downloads_total_shield]][releases]
-[![Installations][installations_shield]][releases]
-[![HACS Default][hacs_shield]][hacs]
+[![HACS Custom][hacs_shield]][hacs]
 [![Home Assistant][ha_shield]][ha]
 [![License][license_shield]](LICENSE)
 
-[hacs_shield]: https://img.shields.io/static/v1.svg?label=HACS&message=Default&style=popout&color=green&labelColor=41bdf5&logo=HomeAssistantCommunityStore&logoColor=white
-[hacs]: https://hacs.xyz/docs/default_repositories
+[hacs_shield]: https://img.shields.io/badge/HACS-Custom-orange.svg?style=popout
+[hacs]: https://hacs.xyz
 [ha_shield]: https://img.shields.io/badge/Home%20Assistant-2022.12%2B-blue.svg?style=popout
 [ha]: https://www.home-assistant.io/
 [license_shield]: https://img.shields.io/github/license/keysim86/ha-Tauron-AMIplus.svg?style=popout
@@ -14,9 +13,11 @@
 [releases_shield]: https://img.shields.io/github/release/keysim86/ha-Tauron-AMIplus.svg?style=popout
 [releases]: https://github.com/keysim86/ha-Tauron-AMIplus/releases
 [downloads_total_shield]: https://img.shields.io/github/downloads/keysim86/ha-Tauron-AMIplus/total
-[installations_shield]: https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fanalytics.home-assistant.io%2Fcustom_integrations.json&query=%24.tauron_amiplus.total&style=popout&color=41bdf5&label=analytics
 
 # Tauron AMIplus
+
+> Powstała na podstawie [integracji Tauron AMIplus Piotra Machowskiego](https://github.com/PiotrMachowski/Home-Assistant-custom-components-Tauron-AMIplus) i jest rozwijana osobno.
+> To nie jest oficjalne wydanie autora oryginału.
 
 Integracja do Home Assistant pobierająca dane o zużyciu i oddaniu energii elektrycznej z serwisu [eLicznik Tauron](https://elicznik.tauron-dystrybucja.pl) oraz należności z [Mój Tauron](https://moj.tauron.pl).
 
@@ -129,3 +130,9 @@ Luki pojawiają się gdy eLicznik nie ma danych dla danego dnia (np. błąd odcz
 
 - Home Assistant 2022.12+
 - HACS 1.34.0+
+
+## Pochodzenie i licencja
+
+Kod pochodzi z projektu [Home-Assistant-custom-components-Tauron-AMIplus](https://github.com/PiotrMachowski/Home-Assistant-custom-components-Tauron-AMIplus) © 2023 Piotr Machowski,
+udostępnionego na licencji MIT. Zmiany wprowadzone w tym repozytorium (opisane w [CHANGELOG](CHANGELOG.md))
+© 2026 keysim86, na tej samej licencji. Pełna treść w pliku [LICENSE](LICENSE).

@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+### Changed
+- README i LICENSE: wskazany oryginał (Piotr Machowski, MIT), dopisana linia praw autorskich dla zmian, usunięte odznaki
+  „HACS Default” i licznika instalacji, które dotyczyły oryginału.
+
 ## [1.1.15] - 2026-10-25
 
 ### Changed

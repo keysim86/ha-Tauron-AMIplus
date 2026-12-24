@@ -1,5 +1,12 @@
 # Changelog
 
+## [Unreleased]
+
+### Fixed
+- `sensor.py`: `device_info` nie przekazuje już pustego `via_device`. Home Assistant wycofuje ten parametr i ostrzegał o nim
+  przy każdym starcie, a po jego usunięciu integracja przestałaby tworzyć sensory. Licznik nie wisi pod żadnym innym urządzeniem,
+  więc wartość i tak zawsze była pusta.
+
 ## [1.1.16] - 2026-12-24
 
 ### Fixed

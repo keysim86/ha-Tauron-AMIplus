@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [1.1.17] - 2026-12-24
 
 ### Fixed
 - `sensor.py`: `device_info` nie przekazuje już pustego `via_device`. Home Assistant wycofuje ten parametr i ostrzegał o nim

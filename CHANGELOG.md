@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### Fixed
+- `connector.py`: gdy eLicznik jest wyłączony (HTTP 503, „Prace serwisowe”), odświeżanie kończy się na pierwszej takiej
+  odpowiedzi, a w dzienniku pojawia się jedno ostrzeżenie. Wcześniej integracja pytała osobno o każdy brakujący dzień
+  każdego zakresu i nic o tym nie pisała. Sensory liczone z dni pobranych wcześniej działają dalej, a po powrocie
+  serwisu brakujące dni dociągają się same.
+
 ### Changed
 - README i LICENSE: wskazany oryginał (Piotr Machowski, MIT), dopisana linia praw autorskich dla zmian, usunięte odznaki
   „HACS Default” i licznika instalacji, które dotyczyły oryginału.

@@ -143,6 +143,9 @@ class TauronAmiplusConnector:
             self._cache_store = Store(hass, CACHE_STORAGE_VERSION, f"{CACHE_STORAGE_KEY_PREFIX}_{config_entry_id}")
         self._cache_loaded = False
         self._request_semaphore = asyncio.Semaphore(3)
+        # eLicznik answered 503: no more data requests until the next refresh.
+        self._outage = False
+        self._outage_reported = False
 
     async def get_raw_data(self) -> TauronAmiplusRawData:
         await self._load_cache()
@@ -181,6 +184,7 @@ class TauronAmiplusConnector:
         await Store(hass, CACHE_STORAGE_VERSION, f"{CACHE_STORAGE_KEY_PREFIX}_{config_entry_id}").async_remove()
 
     async def _fetch_raw_data(self) -> TauronAmiplusRawData:
+        self._outage = False
         data = TauronAmiplusRawData()
         if self._show_payment:
             data.payments = await self.get_moj_tauron()
@@ -195,7 +199,22 @@ class TauronAmiplusConnector:
             data.consumption, consumption_max_cache = await self.get_data_set(generation=False)
             data.generation = TauronAmiplusDataSet()
         self._cache.delete_older_than(min(consumption_max_cache, generation_max_cache))
+        if self._outage_reported and not self._outage:
+            _LOGGER.info("[%s] eLicznik is available again.", self._meter_id)
+            self._outage_reported = False
         return data
+
+    def _check_outage(self, status: int) -> None:
+        # During maintenance eLicznik still lets the user log in, but answers every request with 503 and a regular
+        # HTML page. Without this check each missing day of each range is asked for separately, all in vain.
+        if status != 503:
+            return
+        self._outage = True
+        if not self._outage_reported:
+            self._outage_reported = True
+            _LOGGER.warning(
+                "[%s] eLicznik is unavailable (HTTP 503, maintenance on the TAURON side). Only days downloaded earlier "
+                "are shown; the integration will keep checking and will fill in the missing days.", self._meter_id)
 
     async def get_data_set(self, generation) -> Tuple[TauronAmiplusDataSet, datetime.datetime]:
         dataset = TauronAmiplusDataSet()
@@ -345,6 +364,7 @@ class TauronAmiplusConnector:
         self.log(f"Selecting meter: {self._meter_id}")
         select_response = await self._session.request("POST", CONST_URL_SELECT_METER, data=payload_select_meter, headers=CONST_REQUEST_HEADERS, timeout=ClientTimeout(total=30))
         select_response_text = await select_response.text()
+        self._check_outage(select_response.status)
         tariff_search = re.findall(r"[^_]Tariff: '(.*)',", select_response_text)
         if len(tariff_search) > 0:
             tariff = tariff_search[0]
@@ -529,6 +549,9 @@ class TauronAmiplusConnector:
     async def execute_post(self, url: str, payload: dict):
         self.log(f"EXECUTING: {url} with payload: {payload}")
         async with self._request_semaphore:
+            if self._outage:
+                self.log("Skipped, eLicznik is unavailable")
+                return None
             response = await self._session.request(
                 "POST",
                 url,
@@ -537,6 +560,7 @@ class TauronAmiplusConnector:
                 timeout=ClientTimeout(total=30),
             )
             response_text = await response.text()
+            self._check_outage(response.status)
         self.log(f"RESPONSE: {response_text}")
         if "Przekroczono maksymalną liczbę logowań." in response_text:
             self.log("Too many login attempts")

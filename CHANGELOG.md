@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [1.1.16] - 2026-12-24
 
 ### Fixed
 - `connector.py`: gdy eLicznik jest wyłączony (HTTP 503, „Prace serwisowe”), odświeżanie kończy się na pierwszej takiej
